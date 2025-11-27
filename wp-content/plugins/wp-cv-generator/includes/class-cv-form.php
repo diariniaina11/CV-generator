@@ -13,7 +13,8 @@ class WP_CV_Generator_Form
 
     public function protect_page()
     {
-        if (is_page('cv-generator') && !is_user_logged_in()) {
+        global $post;
+        if ($post && has_shortcode($post->post_content, 'cv_generator_form') && !is_user_logged_in()) {
             wp_redirect(home_url('/login'));
             exit;
         }
@@ -26,8 +27,8 @@ class WP_CV_Generator_Form
 
     public function render_form()
     {
-        if ( ! is_user_logged_in() ) {
-            return '<script>window.location.href = "' . esc_url( home_url( '/login' ) ) . '";</script>';
+        if (!is_user_logged_in()) {
+            return '<script>window.location.href = "' . esc_url(home_url('/login')) . '";</script>';
         }
 
         ob_start();
