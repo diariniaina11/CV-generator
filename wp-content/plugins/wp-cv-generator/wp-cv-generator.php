@@ -18,6 +18,7 @@ define('WP_CV_GENERATOR_URL', plugin_dir_url(__FILE__));
 require_once WP_CV_GENERATOR_PATH . 'includes/class-cv-form.php';
 require_once WP_CV_GENERATOR_PATH . 'includes/class-pdf-export.php';
 require_once WP_CV_GENERATOR_PATH . 'includes/class-cv-history.php';
+require_once WP_CV_GENERATOR_PATH . 'includes/class-user-auth.php';
 
 // Initialize the plugin
 function wp_cv_generator_init()
@@ -30,5 +31,8 @@ function wp_cv_generator_init()
 
     $cv_history = new WP_CV_Generator_History();
     $cv_history->init();
+
+    $user_auth = new WP_CV_Generator_User_Auth();
+    $user_auth->init();
 }
 add_action('plugins_loaded', 'wp_cv_generator_init');

@@ -11,7 +11,7 @@ class WP_CV_Generator_History
     public function render_history()
     {
         if (!is_user_logged_in()) {
-            return '<p>Please log in to view your CV history.</p>';
+            return '<script>window.location.href = "' . esc_url(home_url('/login')) . '";</script>';
         }
 
         $current_user_id = get_current_user_id();

@@ -18,7 +18,8 @@ class WP_CV_Generator_PDF_Export
             $cv_post = get_post($cv_id);
 
             if (!$cv_post || ($cv_post->post_author != $current_user_id && !current_user_can('manage_options'))) {
-                wp_die('Unauthorized access');
+                wp_redirect(home_url('/login'));
+                exit;
             }
 
             $data = get_post_meta($cv_id, '_cv_data', true);

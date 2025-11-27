@@ -8,6 +8,15 @@ class WP_CV_Generator_Form
         add_shortcode('cv_generator_form', array($this, 'render_form'));
         add_action('init', array($this, 'handle_form_submission'));
         add_action('wp_enqueue_scripts', array($this, 'enqueue_assets'));
+        add_action('template_redirect', array($this, 'protect_page'));
+    }
+
+    public function protect_page()
+    {
+        if (is_page('cv-generator') && !is_user_logged_in()) {
+            wp_redirect(home_url('/login'));
+            exit;
+        }
     }
 
     public function enqueue_assets()
@@ -17,9 +26,16 @@ class WP_CV_Generator_Form
 
     public function render_form()
     {
+        if ( ! is_user_logged_in() ) {
+            return '<script>window.location.href = "' . esc_url( home_url( '/login' ) ) . '";</script>';
+        }
+
         ob_start();
         ?>
         <div class="cv-generator-form-container">
+            <div class="cv-user-actions" style="text-align: right; margin-bottom: 20px;">
+                <a href="<?php echo esc_url(wp_logout_url(home_url('/login'))); ?>" class="button">Logout</a>
+            </div>
             <form method="post" action="" enctype="multipart/form-data">
                 <?php wp_nonce_field('cv_generator_action', 'cv_generator_nonce'); ?>
 
