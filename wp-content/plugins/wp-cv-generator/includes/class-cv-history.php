@@ -1,0 +1,50 @@
+<?php
+
+class WP_CV_Generator_History
+{
+
+    public function init()
+    {
+        add_shortcode('cv_history', array($this, 'render_history'));
+    }
+
+    public function render_history()
+    {
+        if (!is_user_logged_in()) {
+            return '<p>Please log in to view your CV history.</p>';
+        }
+
+        $current_user_id = get_current_user_id();
+        $args = array(
+            'post_type' => 'cv_entry',
+            'post_status' => 'private',
+            'author' => $current_user_id,
+            'posts_per_page' => -1,
+        );
+
+        $query = new WP_Query($args);
+
+        ob_start();
+        ?>
+        <div class="cv-history-container">
+            <h3>My CVs</h3>
+            <?php if ($query->have_posts()): ?>
+                <ul>
+                    <?php while ($query->have_posts()):
+                        $query->the_post(); ?>
+                        <li>
+                            <strong><?php the_title(); ?></strong>
+                            - <a href="<?php echo esc_url(add_query_arg(array('cv_action' => 'generate_pdf', 'cv_id' => get_the_ID()), home_url())); ?>"
+                                target="_blank">Download PDF</a>
+                        </li>
+                    <?php endwhile; ?>
+                </ul>
+            <?php else: ?>
+                <p>No CVs found.</p>
+            <?php endif; ?>
+            <?php wp_reset_postdata(); ?>
+        </div>
+        <?php
+        return ob_get_clean();
+    }
+}

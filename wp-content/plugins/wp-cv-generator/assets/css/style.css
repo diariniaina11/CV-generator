@@ -1,0 +1,79 @@
+.cv-generator-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.cv-generator-form-container label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.cv-generator-form-container input[type="text"],
+.cv-generator-form-container input[type="email"],
+.cv-generator-form-container textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.cv-generator-form-container button {
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* CV Template Styles (for PDF) */
+.cv-template {
+    font-family: 'Helvetica', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.cv-header {
+    text-align: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cv-header h1 {
+    margin: 0;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+.cv-header p {
+    margin: 5px 0;
+}
+
+.cv-section {
+    margin-bottom: 20px;
+}
+
+.cv-section h3 {
+    background: #eee;
+    padding: 5px 10px;
+    border-left: 5px solid #333;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+.cv-item {
+    margin-bottom: 15px;
+}
+
+.cv-item-title {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.cv-item-subtitle {
+    font-style: italic;
+    color: #666;
+    font-size: 12px;
+}
