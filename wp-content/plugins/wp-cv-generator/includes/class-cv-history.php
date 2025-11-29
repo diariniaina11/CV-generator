@@ -37,6 +37,9 @@ class WP_CV_Generator_History
         ob_start();
         ?>
         <div class="cv-history-container">
+            <div class="cv-user-actions" style="text-align: right; margin-bottom: 20px;">
+                <a href="<?php echo esc_url(home_url('/cv-generator')); ?>" class="button">Create New CV</a>
+            </div>
             <h3>My CVs</h3>
             <?php if ($query->have_posts()): ?>
                 <ul>

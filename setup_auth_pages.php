@@ -5,6 +5,8 @@ require_once __DIR__ . '/wp-load.php';
 $pages = array(
     'Login' => '[cv_login]',
     'Register' => '[cv_register]',
+    'CV Generator' => '[cv_generator_form]',
+    'CV History' => '[cv_history]',
 );
 
 foreach ($pages as $title => $content) {

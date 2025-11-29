@@ -35,6 +35,8 @@ class WP_CV_Generator_Form
         ?>
         <div class="cv-generator-form-container">
             <div class="cv-user-actions" style="text-align: right; margin-bottom: 20px;">
+                <a href="<?php echo esc_url(home_url('/cv-history')); ?>" class="button" style="margin-right: 10px;">My CV
+                    History</a>
                 <a href="<?php echo esc_url(wp_logout_url(home_url('/login'))); ?>" class="button">Logout</a>
             </div>
             <form method="post" action="" enctype="multipart/form-data">
